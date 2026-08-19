@@ -1,0 +1,11 @@
+Para genera backup base:
+docker exec -it bases_2 mysqldump -h 127.0.0.1 -u root -padmin --no-data cadena_hotelera > backup_base.sql
+
+Hacer el corte de los Binary Logs:
+docker exec -it bases_2 mysqladmin -h 127.0.0.1 -u root -padmin flush-logs
+
+Ejecutar backup completo:
+docker exec -it bases_2 mysqldump -h 127.0.0.1 -u root -padmin --routines --triggers cadena_hotelera > full_dia1.sql
+
+Flush de logs
+docker exec -it bases_2 mysqladmin -h 127.0.0.1 -u root -padmin flush-logs
